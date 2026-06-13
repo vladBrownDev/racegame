@@ -1,0 +1,528 @@
+[gd_scene load_steps=38 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/cars/350z.tscn" id="1_350z"]
+[ext_resource type="Script" path="res://scripts/camera/chase_camera.gd" id="2_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ui/race_hud.tscn" id="3_hud"]
+
+[sub_resource type="Environment" id="env_city"]
+background_mode = 1
+background_color = Color(0.48, 0.53, 0.58, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.48, 0.5, 0.52, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 3
+fog_enabled = true
+fog_light_color = Color(0.56, 0.58, 0.58, 1)
+fog_light_energy = 0.55
+fog_density = 0.012
+
+[sub_resource type="StandardMaterial3D" id="mat_asphalt"]
+albedo_color = Color(0.055, 0.057, 0.06, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="mat_cobble"]
+albedo_color = Color(0.28, 0.275, 0.255, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="mat_sidewalk"]
+albedo_color = Color(0.36, 0.35, 0.32, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="mat_curb"]
+albedo_color = Color(0.56, 0.54, 0.49, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="mat_cream"]
+albedo_color = Color(0.58, 0.5, 0.39, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_ochre"]
+albedo_color = Color(0.5, 0.34, 0.22, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="mat_rose"]
+albedo_color = Color(0.46, 0.29, 0.27, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="mat_roof"]
+albedo_color = Color(0.33, 0.08, 0.055, 1)
+roughness = 0.74
+
+[sub_resource type="StandardMaterial3D" id="mat_window"]
+albedo_color = Color(0.08, 0.13, 0.17, 1)
+metallic = 0.05
+roughness = 0.24
+
+[sub_resource type="StandardMaterial3D" id="mat_start"]
+albedo_color = Color(0.96, 0.96, 0.88, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_checkpoint"]
+albedo_color = Color(0.05, 0.55, 0.95, 1)
+emission_enabled = true
+emission = Color(0.03, 0.28, 0.7, 1)
+emission_energy_multiplier = 0.65
+
+[sub_resource type="StandardMaterial3D" id="mat_lamp"]
+albedo_color = Color(0.05, 0.05, 0.055, 1)
+roughness = 0.48
+
+[sub_resource type="BoxMesh" id="mesh_ground"]
+size = Vector3(90, 0.2, 340)
+
+[sub_resource type="BoxMesh" id="mesh_road"]
+size = Vector3(16, 0.18, 310)
+
+[sub_resource type="BoxMesh" id="mesh_plaza"]
+size = Vector3(42, 0.2, 34)
+
+[sub_resource type="BoxMesh" id="mesh_sidewalk"]
+size = Vector3(10, 0.22, 310)
+
+[sub_resource type="BoxMesh" id="mesh_curb_long"]
+size = Vector3(0.45, 0.22, 310)
+
+[sub_resource type="BoxMesh" id="mesh_curb_short"]
+size = Vector3(44, 0.26, 0.45)
+
+[sub_resource type="BoxMesh" id="mesh_building_narrow"]
+size = Vector3(8, 13, 18)
+
+[sub_resource type="BoxMesh" id="mesh_building_wide"]
+size = Vector3(12, 16, 24)
+
+[sub_resource type="BoxMesh" id="mesh_roof_narrow"]
+size = Vector3(8.8, 1.4, 19)
+
+[sub_resource type="BoxMesh" id="mesh_roof_wide"]
+size = Vector3(12.8, 1.5, 25)
+
+[sub_resource type="BoxMesh" id="mesh_window_strip"]
+size = Vector3(0.08, 1.2, 12)
+
+[sub_resource type="BoxMesh" id="mesh_marker"]
+size = Vector3(14, 0.08, 1.1)
+
+[sub_resource type="BoxMesh" id="mesh_lane_marking"]
+size = Vector3(0.22, 0.06, 7)
+
+[sub_resource type="CylinderMesh" id="mesh_lamp_post"]
+top_radius = 0.08
+bottom_radius = 0.08
+height = 4.2
+
+[sub_resource type="SphereMesh" id="mesh_lamp_head"]
+radius = 0.28
+height = 0.56
+
+[sub_resource type="BoxShape3D" id="shape_ground"]
+size = Vector3(90, 0.2, 340)
+
+[sub_resource type="BoxShape3D" id="shape_road"]
+size = Vector3(16, 0.18, 310)
+
+[sub_resource type="BoxShape3D" id="shape_plaza"]
+size = Vector3(42, 0.2, 34)
+
+[sub_resource type="BoxShape3D" id="shape_curb_long"]
+size = Vector3(0.45, 0.22, 310)
+
+[sub_resource type="BoxShape3D" id="shape_curb_short"]
+size = Vector3(44, 0.26, 0.45)
+
+[node name="EuroCityBoulevard" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env_city")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.86, -0.31, 0.4, 0, 0.79, 0.61, -0.51, -0.53, 0.68, 0, 24, 0)
+light_color = Color(1, 0.92, 0.82, 1)
+light_energy = 1.55
+shadow_enabled = true
+
+[node name="Track" type="Node3D" parent="."]
+
+[node name="Ground" type="StaticBody3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, -10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/Ground"]
+shape = SubResource("shape_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/Ground"]
+mesh = SubResource("mesh_ground")
+surface_material_override/0 = SubResource("mat_cobble")
+
+[node name="Boulevard" type="StaticBody3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/Boulevard"]
+shape = SubResource("shape_road")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/Boulevard"]
+mesh = SubResource("mesh_road")
+surface_material_override/0 = SubResource("mat_asphalt")
+
+[node name="OldTownSquare" type="StaticBody3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -44)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/OldTownSquare"]
+shape = SubResource("shape_plaza")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/OldTownSquare"]
+mesh = SubResource("mesh_plaza")
+surface_material_override/0 = SubResource("mat_cobble")
+
+[node name="LeftSidewalk" type="MeshInstance3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2, 0.05, -10)
+mesh = SubResource("mesh_sidewalk")
+surface_material_override/0 = SubResource("mat_sidewalk")
+
+[node name="RightSidewalk" type="MeshInstance3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0.05, -10)
+mesh = SubResource("mesh_sidewalk")
+surface_material_override/0 = SubResource("mat_sidewalk")
+
+[node name="LeftCurb" type="StaticBody3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 0.15, -10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/LeftCurb"]
+shape = SubResource("shape_curb_long")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/LeftCurb"]
+mesh = SubResource("mesh_curb_long")
+surface_material_override/0 = SubResource("mat_curb")
+
+[node name="RightCurb" type="StaticBody3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 0.15, -10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/RightCurb"]
+shape = SubResource("shape_curb_long")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/RightCurb"]
+mesh = SubResource("mesh_curb_long")
+surface_material_override/0 = SubResource("mat_curb")
+
+[node name="NorthBarrier" type="StaticBody3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, -165)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/NorthBarrier"]
+shape = SubResource("shape_curb_short")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/NorthBarrier"]
+mesh = SubResource("mesh_curb_short")
+surface_material_override/0 = SubResource("mat_curb")
+
+[node name="SouthBarrier" type="StaticBody3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 145)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/SouthBarrier"]
+shape = SubResource("shape_curb_short")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/SouthBarrier"]
+mesh = SubResource("mesh_curb_short")
+surface_material_override/0 = SubResource("mat_curb")
+
+[node name="StartLine" type="MeshInstance3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 126)
+mesh = SubResource("mesh_marker")
+surface_material_override/0 = SubResource("mat_start")
+
+[node name="CheckpointSquare" type="MeshInstance3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -44)
+mesh = SubResource("mesh_marker")
+surface_material_override/0 = SubResource("mat_checkpoint")
+
+[node name="CheckpointFinish" type="MeshInstance3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -132)
+mesh = SubResource("mesh_marker")
+surface_material_override/0 = SubResource("mat_checkpoint")
+
+[node name="LaneMarkA" type="MeshInstance3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 102)
+mesh = SubResource("mesh_lane_marking")
+surface_material_override/0 = SubResource("mat_start")
+
+[node name="LaneMarkB" type="MeshInstance3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 72)
+mesh = SubResource("mesh_lane_marking")
+surface_material_override/0 = SubResource("mat_start")
+
+[node name="LaneMarkC" type="MeshInstance3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 42)
+mesh = SubResource("mesh_lane_marking")
+surface_material_override/0 = SubResource("mat_start")
+
+[node name="LaneMarkD" type="MeshInstance3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 12)
+mesh = SubResource("mesh_lane_marking")
+surface_material_override/0 = SubResource("mat_start")
+
+[node name="LaneMarkE" type="MeshInstance3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -18)
+mesh = SubResource("mesh_lane_marking")
+surface_material_override/0 = SubResource("mat_start")
+
+[node name="LaneMarkF" type="MeshInstance3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -78)
+mesh = SubResource("mesh_lane_marking")
+surface_material_override/0 = SubResource("mat_start")
+
+[node name="LaneMarkG" type="MeshInstance3D" parent="Track"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -108)
+mesh = SubResource("mesh_lane_marking")
+surface_material_override/0 = SubResource("mat_start")
+
+[node name="CityBlocks" type="Node3D" parent="."]
+
+[node name="LeftBlockA" type="MeshInstance3D" parent="CityBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1.1, 0, 0, 0, 1, -27, 7.15, 104)
+mesh = SubResource("mesh_building_wide")
+surface_material_override/0 = SubResource("mat_cream")
+
+[node name="LeftBlockARoof" type="MeshInstance3D" parent="CityBlocks/LeftBlockA"]
+transform = Transform3D(1, 0, 0, 0, 0.09, 0, 0, 0, 1, 0, 7.9, 0)
+mesh = SubResource("mesh_roof_wide")
+surface_material_override/0 = SubResource("mat_roof")
+
+[node name="LeftBlockAWindows" type="MeshInstance3D" parent="CityBlocks/LeftBlockA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 1.1, 0)
+mesh = SubResource("mesh_window_strip")
+surface_material_override/0 = SubResource("mat_window")
+
+[node name="LeftBlockB" type="MeshInstance3D" parent="CityBlocks"]
+transform = Transform3D(1, 0, 0, 0, 0.95, 0, 0, 0, 1, -26, 6.175, 70)
+mesh = SubResource("mesh_building_narrow")
+surface_material_override/0 = SubResource("mat_ochre")
+
+[node name="LeftBlockBRoof" type="MeshInstance3D" parent="CityBlocks/LeftBlockB"]
+transform = Transform3D(1, 0, 0, 0, 0.1, 0, 0, 0, 1, 0, 7.1, 0)
+mesh = SubResource("mesh_roof_narrow")
+surface_material_override/0 = SubResource("mat_roof")
+
+[node name="LeftBlockBWindows" type="MeshInstance3D" parent="CityBlocks/LeftBlockB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 1.1, 0)
+mesh = SubResource("mesh_window_strip")
+surface_material_override/0 = SubResource("mat_window")
+
+[node name="LeftBlockC" type="MeshInstance3D" parent="CityBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1.25, 0, 0, 0, 1, -28, 8.125, 36)
+mesh = SubResource("mesh_building_wide")
+surface_material_override/0 = SubResource("mat_rose")
+
+[node name="LeftBlockCRoof" type="MeshInstance3D" parent="CityBlocks/LeftBlockC"]
+transform = Transform3D(1, 0, 0, 0, 0.09, 0, 0, 0, 1, 0, 9.0, 0)
+mesh = SubResource("mesh_roof_wide")
+surface_material_override/0 = SubResource("mat_roof")
+
+[node name="LeftBlockCWindows" type="MeshInstance3D" parent="CityBlocks/LeftBlockC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 1.1, 0)
+mesh = SubResource("mesh_window_strip")
+surface_material_override/0 = SubResource("mat_window")
+
+[node name="LeftBlockD" type="MeshInstance3D" parent="CityBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1, -27, 7.475, -4)
+mesh = SubResource("mesh_building_wide")
+surface_material_override/0 = SubResource("mat_cream")
+
+[node name="LeftBlockDRoof" type="MeshInstance3D" parent="CityBlocks/LeftBlockD"]
+transform = Transform3D(1, 0, 0, 0, 0.09, 0, 0, 0, 1, 0, 8.25, 0)
+mesh = SubResource("mesh_roof_wide")
+surface_material_override/0 = SubResource("mat_roof")
+
+[node name="LeftBlockDWindows" type="MeshInstance3D" parent="CityBlocks/LeftBlockD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 1.1, 0)
+mesh = SubResource("mesh_window_strip")
+surface_material_override/0 = SubResource("mat_window")
+
+[node name="LeftBlockE" type="MeshInstance3D" parent="CityBlocks"]
+transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1, -26, 5.85, -86)
+mesh = SubResource("mesh_building_narrow")
+surface_material_override/0 = SubResource("mat_ochre")
+
+[node name="LeftBlockERoof" type="MeshInstance3D" parent="CityBlocks/LeftBlockE"]
+transform = Transform3D(1, 0, 0, 0, 0.1, 0, 0, 0, 1, 0, 6.75, 0)
+mesh = SubResource("mesh_roof_narrow")
+surface_material_override/0 = SubResource("mat_roof")
+
+[node name="LeftBlockEWindows" type="MeshInstance3D" parent="CityBlocks/LeftBlockE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 1.1, 0)
+mesh = SubResource("mesh_window_strip")
+surface_material_override/0 = SubResource("mat_window")
+
+[node name="LeftBlockF" type="MeshInstance3D" parent="CityBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, -28, 8.45, -124)
+mesh = SubResource("mesh_building_wide")
+surface_material_override/0 = SubResource("mat_rose")
+
+[node name="LeftBlockFRoof" type="MeshInstance3D" parent="CityBlocks/LeftBlockF"]
+transform = Transform3D(1, 0, 0, 0, 0.09, 0, 0, 0, 1, 0, 9.35, 0)
+mesh = SubResource("mesh_roof_wide")
+surface_material_override/0 = SubResource("mat_roof")
+
+[node name="LeftBlockFWindows" type="MeshInstance3D" parent="CityBlocks/LeftBlockF"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 1.1, 0)
+mesh = SubResource("mesh_window_strip")
+surface_material_override/0 = SubResource("mat_window")
+
+[node name="RightBlockA" type="MeshInstance3D" parent="CityBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1.05, 0, 0, 0, 1, 27, 6.825, 112)
+mesh = SubResource("mesh_building_wide")
+surface_material_override/0 = SubResource("mat_ochre")
+
+[node name="RightBlockARoof" type="MeshInstance3D" parent="CityBlocks/RightBlockA"]
+transform = Transform3D(1, 0, 0, 0, 0.09, 0, 0, 0, 1, 0, 7.55, 0)
+mesh = SubResource("mesh_roof_wide")
+surface_material_override/0 = SubResource("mat_roof")
+
+[node name="RightBlockAWindows" type="MeshInstance3D" parent="CityBlocks/RightBlockA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.05, 1.1, 0)
+mesh = SubResource("mesh_window_strip")
+surface_material_override/0 = SubResource("mat_window")
+
+[node name="RightBlockB" type="MeshInstance3D" parent="CityBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1.18, 0, 0, 0, 1, 26, 7.67, 76)
+mesh = SubResource("mesh_building_narrow")
+surface_material_override/0 = SubResource("mat_cream")
+
+[node name="RightBlockBRoof" type="MeshInstance3D" parent="CityBlocks/RightBlockB"]
+transform = Transform3D(1, 0, 0, 0, 0.1, 0, 0, 0, 1, 0, 8.55, 0)
+mesh = SubResource("mesh_roof_narrow")
+surface_material_override/0 = SubResource("mat_roof")
+
+[node name="RightBlockBWindows" type="MeshInstance3D" parent="CityBlocks/RightBlockB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 1.1, 0)
+mesh = SubResource("mesh_window_strip")
+surface_material_override/0 = SubResource("mat_window")
+
+[node name="RightBlockC" type="MeshInstance3D" parent="CityBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1.12, 0, 0, 0, 1, 28, 7.28, 32)
+mesh = SubResource("mesh_building_wide")
+surface_material_override/0 = SubResource("mat_rose")
+
+[node name="RightBlockCRoof" type="MeshInstance3D" parent="CityBlocks/RightBlockC"]
+transform = Transform3D(1, 0, 0, 0, 0.09, 0, 0, 0, 1, 0, 8.05, 0)
+mesh = SubResource("mesh_roof_wide")
+surface_material_override/0 = SubResource("mat_roof")
+
+[node name="RightBlockCWindows" type="MeshInstance3D" parent="CityBlocks/RightBlockC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.05, 1.1, 0)
+mesh = SubResource("mesh_window_strip")
+surface_material_override/0 = SubResource("mat_window")
+
+[node name="RightBlockD" type="MeshInstance3D" parent="CityBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1.28, 0, 0, 0, 1, 27, 8.32, -8)
+mesh = SubResource("mesh_building_wide")
+surface_material_override/0 = SubResource("mat_cream")
+
+[node name="RightBlockDRoof" type="MeshInstance3D" parent="CityBlocks/RightBlockD"]
+transform = Transform3D(1, 0, 0, 0, 0.09, 0, 0, 0, 1, 0, 9.2, 0)
+mesh = SubResource("mesh_roof_wide")
+surface_material_override/0 = SubResource("mat_roof")
+
+[node name="RightBlockDWindows" type="MeshInstance3D" parent="CityBlocks/RightBlockD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.05, 1.1, 0)
+mesh = SubResource("mesh_window_strip")
+surface_material_override/0 = SubResource("mat_window")
+
+[node name="RightBlockE" type="MeshInstance3D" parent="CityBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1.05, 0, 0, 0, 1, 26, 6.825, -84)
+mesh = SubResource("mesh_building_narrow")
+surface_material_override/0 = SubResource("mat_ochre")
+
+[node name="RightBlockERoof" type="MeshInstance3D" parent="CityBlocks/RightBlockE"]
+transform = Transform3D(1, 0, 0, 0, 0.1, 0, 0, 0, 1, 0, 7.65, 0)
+mesh = SubResource("mesh_roof_narrow")
+surface_material_override/0 = SubResource("mat_roof")
+
+[node name="RightBlockEWindows" type="MeshInstance3D" parent="CityBlocks/RightBlockE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 1.1, 0)
+mesh = SubResource("mesh_window_strip")
+surface_material_override/0 = SubResource("mat_window")
+
+[node name="RightBlockF" type="MeshInstance3D" parent="CityBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1.18, 0, 0, 0, 1, 28, 7.67, -124)
+mesh = SubResource("mesh_building_wide")
+surface_material_override/0 = SubResource("mat_cream")
+
+[node name="RightBlockFRoof" type="MeshInstance3D" parent="CityBlocks/RightBlockF"]
+transform = Transform3D(1, 0, 0, 0, 0.09, 0, 0, 0, 1, 0, 8.5, 0)
+mesh = SubResource("mesh_roof_wide")
+surface_material_override/0 = SubResource("mat_roof")
+
+[node name="RightBlockFWindows" type="MeshInstance3D" parent="CityBlocks/RightBlockF"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.05, 1.1, 0)
+mesh = SubResource("mesh_window_strip")
+surface_material_override/0 = SubResource("mat_window")
+
+[node name="StreetFurniture" type="Node3D" parent="."]
+
+[node name="LampLeftA" type="MeshInstance3D" parent="StreetFurniture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, 2.1, 98)
+mesh = SubResource("mesh_lamp_post")
+surface_material_override/0 = SubResource("mat_lamp")
+
+[node name="LampLeftAHead" type="MeshInstance3D" parent="StreetFurniture/LampLeftA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("mesh_lamp_head")
+surface_material_override/0 = SubResource("mat_start")
+
+[node name="LampRightA" type="MeshInstance3D" parent="StreetFurniture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 2.1, 68)
+mesh = SubResource("mesh_lamp_post")
+surface_material_override/0 = SubResource("mat_lamp")
+
+[node name="LampRightAHead" type="MeshInstance3D" parent="StreetFurniture/LampRightA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("mesh_lamp_head")
+surface_material_override/0 = SubResource("mat_start")
+
+[node name="LampLeftB" type="MeshInstance3D" parent="StreetFurniture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, 2.1, 22)
+mesh = SubResource("mesh_lamp_post")
+surface_material_override/0 = SubResource("mat_lamp")
+
+[node name="LampLeftBHead" type="MeshInstance3D" parent="StreetFurniture/LampLeftB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("mesh_lamp_head")
+surface_material_override/0 = SubResource("mat_start")
+
+[node name="LampRightB" type="MeshInstance3D" parent="StreetFurniture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 2.1, -30)
+mesh = SubResource("mesh_lamp_post")
+surface_material_override/0 = SubResource("mat_lamp")
+
+[node name="LampRightBHead" type="MeshInstance3D" parent="StreetFurniture/LampRightB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("mesh_lamp_head")
+surface_material_override/0 = SubResource("mat_start")
+
+[node name="LampLeftC" type="MeshInstance3D" parent="StreetFurniture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, 2.1, -96)
+mesh = SubResource("mesh_lamp_post")
+surface_material_override/0 = SubResource("mat_lamp")
+
+[node name="LampLeftCHead" type="MeshInstance3D" parent="StreetFurniture/LampLeftC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("mesh_lamp_head")
+surface_material_override/0 = SubResource("mat_start")
+
+[node name="LampRightC" type="MeshInstance3D" parent="StreetFurniture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 2.1, -126)
+mesh = SubResource("mesh_lamp_post")
+surface_material_override/0 = SubResource("mat_lamp")
+
+[node name="LampRightCHead" type="MeshInstance3D" parent="StreetFurniture/LampRightC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("mesh_lamp_head")
+surface_material_override/0 = SubResource("mat_start")
+
+[node name="Car350Z" parent="." instance=ExtResource("1_350z")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 132)
+
+[node name="ChaseCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.894427, 0.447214, 0, -0.447214, 0.894427, 0, 6, 141)
+script = ExtResource("2_camera")
+target_path = NodePath("../Car350Z")
+
+[node name="RaceHud" parent="." instance=ExtResource("3_hud")]
+target_path = NodePath("../Car350Z")

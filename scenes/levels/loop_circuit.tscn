@@ -1,0 +1,254 @@
+[gd_scene format=3 uid="uid://0a0obh8e57fp"]
+
+[ext_resource type="PackedScene" path="res://scenes/cars/350z.tscn" id="1_350z"]
+[ext_resource type="Script" uid="uid://cjgkq6e5a7rbg" path="res://scripts/camera/chase_camera.gd" id="2_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ui/race_hud.tscn" id="3_hud"]
+
+[sub_resource type="Environment" id="env_loop"]
+background_mode = 1
+background_color = Color(0.5, 0.57, 0.64, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.46, 0.48, 0.5, 1)
+ambient_light_energy = 0.62
+tonemap_mode = 3
+fog_enabled = true
+fog_light_color = Color(0.55, 0.57, 0.58, 1)
+fog_light_energy = 0.45
+fog_density = 0.006
+
+[sub_resource type="BoxShape3D" id="shape_ground"]
+size = Vector3(96, 0.2, 128)
+
+[sub_resource type="BoxMesh" id="mesh_ground"]
+size = Vector3(96, 0.2, 128)
+
+[sub_resource type="StandardMaterial3D" id="mat_grass"]
+albedo_color = Color(0.12, 0.26, 0.14, 1)
+roughness = 0.95
+
+[sub_resource type="BoxShape3D" id="shape_vertical_road"]
+size = Vector3(14, 0.18, 96)
+
+[sub_resource type="BoxMesh" id="mesh_vertical_road"]
+size = Vector3(14, 0.18, 96)
+
+[sub_resource type="StandardMaterial3D" id="mat_asphalt"]
+albedo_color = Color(0.055, 0.057, 0.06, 1)
+roughness = 0.88
+
+[sub_resource type="BoxShape3D" id="shape_horizontal_road"]
+size = Vector3(70, 0.18, 14)
+
+[sub_resource type="BoxMesh" id="mesh_horizontal_road"]
+size = Vector3(70, 0.18, 14)
+
+[sub_resource type="BoxShape3D" id="shape_outer_long"]
+size = Vector3(0.5, 1, 112)
+
+[sub_resource type="BoxMesh" id="mesh_outer_long"]
+size = Vector3(0.5, 1, 112)
+
+[sub_resource type="StandardMaterial3D" id="mat_barrier"]
+albedo_color = Color(0.56, 0.55, 0.5, 1)
+roughness = 0.65
+
+[sub_resource type="BoxShape3D" id="shape_outer_cross"]
+size = Vector3(84, 1, 0.5)
+
+[sub_resource type="BoxMesh" id="mesh_outer_cross"]
+size = Vector3(84, 1, 0.5)
+
+[sub_resource type="BoxShape3D" id="shape_inner_long"]
+size = Vector3(0.5, 1, 74)
+
+[sub_resource type="BoxMesh" id="mesh_inner_long"]
+size = Vector3(0.5, 1, 74)
+
+[sub_resource type="BoxShape3D" id="shape_inner_cross"]
+size = Vector3(42, 1, 0.5)
+
+[sub_resource type="BoxMesh" id="mesh_inner_cross"]
+size = Vector3(42, 1, 0.5)
+
+[sub_resource type="BoxMesh" id="mesh_marker"]
+size = Vector3(12, 0.08, 1.1)
+
+[sub_resource type="StandardMaterial3D" id="mat_marker"]
+albedo_color = Color(0.94, 0.94, 0.88, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_checkpoint"]
+albedo_color = Color(0.9, 0.2, 0.08, 1)
+emission_enabled = true
+emission = Color(0.35, 0.06, 0.03, 1)
+emission_energy_multiplier = 0.35
+
+[node name="LoopCircuit" type="Node3D" unique_id=670954694]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1704274769]
+environment = SubResource("env_loop")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=405753358]
+transform = Transform3D(0.82, -0.32, 0.47, 0, 0.83, 0.56, -0.57, -0.46, 0.68, 0, 22, 0)
+light_color = Color(1, 0.94, 0.86, 1)
+light_energy = 1.7
+shadow_enabled = true
+
+[node name="Track" type="Node3D" parent="." unique_id=1458856066]
+
+[node name="Ground" type="StaticBody3D" parent="Track" unique_id=837156720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/Ground" unique_id=406984605]
+shape = SubResource("shape_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/Ground" unique_id=1012676195]
+mesh = SubResource("mesh_ground")
+surface_material_override/0 = SubResource("mat_grass")
+
+[node name="WestStraight" type="StaticBody3D" parent="Track" unique_id=793987444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/WestStraight" unique_id=521014290]
+shape = SubResource("shape_vertical_road")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/WestStraight" unique_id=1564673277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00019836426, -0.0025282353, -3.0517578e-05)
+mesh = SubResource("mesh_vertical_road")
+surface_material_override/0 = SubResource("mat_asphalt")
+
+[node name="EastStraight" type="StaticBody3D" parent="Track" unique_id=1409191489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/EastStraight" unique_id=781500092]
+shape = SubResource("shape_vertical_road")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/EastStraight" unique_id=1929230627]
+mesh = SubResource("mesh_vertical_road")
+surface_material_override/0 = SubResource("mat_asphalt")
+
+[node name="NorthBend" type="StaticBody3D" parent="Track" unique_id=1246482474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -48)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/NorthBend" unique_id=384910594]
+shape = SubResource("shape_horizontal_road")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/NorthBend" unique_id=1500218686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0016326904, -0.0025229454, 0.46661377)
+mesh = SubResource("mesh_horizontal_road")
+surface_material_override/0 = SubResource("mat_asphalt")
+
+[node name="SouthBend" type="StaticBody3D" parent="Track" unique_id=1464738581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 48)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/SouthBend" unique_id=1123059351]
+shape = SubResource("shape_horizontal_road")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/SouthBend" unique_id=966508096]
+mesh = SubResource("mesh_horizontal_road")
+surface_material_override/0 = SubResource("mat_asphalt")
+
+[node name="OuterWestBarrier" type="StaticBody3D" parent="Track" unique_id=1850092727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.5, 0.52, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/OuterWestBarrier" unique_id=269130043]
+shape = SubResource("shape_outer_long")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/OuterWestBarrier" unique_id=1312717604]
+mesh = SubResource("mesh_outer_long")
+surface_material_override/0 = SubResource("mat_barrier")
+
+[node name="OuterEastBarrier" type="StaticBody3D" parent="Track" unique_id=1467310295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.5, 0.52, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/OuterEastBarrier" unique_id=1753465166]
+shape = SubResource("shape_outer_long")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/OuterEastBarrier" unique_id=1313461344]
+mesh = SubResource("mesh_outer_long")
+surface_material_override/0 = SubResource("mat_barrier")
+
+[node name="OuterNorthBarrier" type="StaticBody3D" parent="Track" unique_id=139072949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, -59.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/OuterNorthBarrier" unique_id=1830029899]
+shape = SubResource("shape_outer_cross")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/OuterNorthBarrier" unique_id=1635863109]
+mesh = SubResource("mesh_outer_cross")
+surface_material_override/0 = SubResource("mat_barrier")
+
+[node name="OuterSouthBarrier" type="StaticBody3D" parent="Track" unique_id=797318362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 59.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/OuterSouthBarrier" unique_id=346806734]
+shape = SubResource("shape_outer_cross")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/OuterSouthBarrier" unique_id=971557854]
+mesh = SubResource("mesh_outer_cross")
+surface_material_override/0 = SubResource("mat_barrier")
+
+[node name="InnerWestBarrier" type="StaticBody3D" parent="Track" unique_id=731887426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 0.52, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/InnerWestBarrier" unique_id=1210780351]
+shape = SubResource("shape_inner_long")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/InnerWestBarrier" unique_id=500718443]
+mesh = SubResource("mesh_inner_long")
+surface_material_override/0 = SubResource("mat_barrier")
+
+[node name="InnerEastBarrier" type="StaticBody3D" parent="Track" unique_id=89199694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 0.52, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/InnerEastBarrier" unique_id=950997690]
+shape = SubResource("shape_inner_long")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/InnerEastBarrier" unique_id=1492609420]
+mesh = SubResource("mesh_inner_long")
+surface_material_override/0 = SubResource("mat_barrier")
+
+[node name="InnerNorthBarrier" type="StaticBody3D" parent="Track" unique_id=1380210048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, -40.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/InnerNorthBarrier" unique_id=279953722]
+shape = SubResource("shape_inner_cross")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/InnerNorthBarrier" unique_id=662388438]
+mesh = SubResource("mesh_inner_cross")
+surface_material_override/0 = SubResource("mat_barrier")
+
+[node name="InnerSouthBarrier" type="StaticBody3D" parent="Track" unique_id=1315406825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 40.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/InnerSouthBarrier" unique_id=1283500771]
+shape = SubResource("shape_inner_cross")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/InnerSouthBarrier" unique_id=2021115147]
+mesh = SubResource("mesh_inner_cross")
+surface_material_override/0 = SubResource("mat_barrier")
+
+[node name="StartLine" type="MeshInstance3D" parent="Track" unique_id=1244052160]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -28, 0.14, 24)
+mesh = SubResource("mesh_marker")
+surface_material_override/0 = SubResource("mat_marker")
+
+[node name="CheckpointNorth" type="MeshInstance3D" parent="Track" unique_id=2138716924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -48)
+mesh = SubResource("mesh_marker")
+surface_material_override/0 = SubResource("mat_checkpoint")
+
+[node name="CheckpointEast" type="MeshInstance3D" parent="Track" unique_id=451577110]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 28, 0.15, 0)
+mesh = SubResource("mesh_marker")
+surface_material_override/0 = SubResource("mat_checkpoint")
+
+[node name="Car350Z" parent="." instance=ExtResource("1_350z")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.18, 30)
+
+[node name="ChaseCamera" type="Camera3D" parent="." unique_id=775585303]
+transform = Transform3D(1, 0, 0, 0, 0.894427, 0.447214, 0, -0.447214, 0.894427, -28, 6, 39)
+script = ExtResource("2_camera")
+target_path = NodePath("../Car350Z")
+
+[node name="RaceHud" parent="." instance=ExtResource("3_hud")]
+target_path = NodePath("../Car350Z")

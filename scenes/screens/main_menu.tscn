@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://du6t7v5y87e6a"]
+
+[ext_resource type="Script" uid="uid://d3iu3k72ullg5" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+
+[sub_resource type="StyleBoxFlat" id="style_root_panel"]
+content_margin_left = 28.0
+content_margin_top = 28.0
+content_margin_right = 28.0
+content_margin_bottom = 28.0
+bg_color = Color(0.08, 0.09, 0.105, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.27, 0.31, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="style_select"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.13, 0.15, 0.18, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.42, 0.46, 0.52, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="style_play_normal"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.88, 0.16, 0.1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="style_play_pressed"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.68, 0.09, 0.06, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="style_play_hover"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(1, 0.24, 0.15, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="MainMenu" type="Control" unique_id=1818416795]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="." unique_id=996517651]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.47, 0.56, 0.47, 1)
+
+[node name="ScreenMargin" type="MarginContainer" parent="." unique_id=602709892]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="MenuPanel" type="PanelContainer" parent="ScreenMargin" unique_id=646406447]
+custom_minimum_size = Vector2(430, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("style_root_panel")
+
+[node name="Content" type="VBoxContainer" parent="ScreenMargin/MenuPanel" unique_id=806222547]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="ScreenMargin/MenuPanel/Content" unique_id=1303767115]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.98, 0.94, 1)
+theme_override_font_sizes/font_size = 46
+text = "Budget Racers"
+
+[node name="Subtitle" type="Label" parent="ScreenMargin/MenuPanel/Content" unique_id=437487741]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.82, 0.84, 1)
+theme_override_font_sizes/font_size = 18
+text = "Choose a track and start racing."
+
+[node name="Spacer" type="Control" parent="ScreenMargin/MenuPanel/Content" unique_id=147220063]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="TrackLabel" type="Label" parent="ScreenMargin/MenuPanel/Content" unique_id=771279245]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.92, 0.92, 1)
+theme_override_font_sizes/font_size = 16
+text = "Track"
+
+[node name="TrackSelect" type="OptionButton" parent="ScreenMargin/MenuPanel/Content" unique_id=2008719960]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("style_select")
+theme_override_styles/pressed = SubResource("style_select")
+theme_override_styles/hover = SubResource("style_select")
+
+[node name="DescriptionLabel" type="Label" parent="ScreenMargin/MenuPanel/Content" unique_id=811937815]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.78, 0.8, 1)
+theme_override_font_sizes/font_size = 16
+text = "Track description"
+autowrap_mode = 2
+
+[node name="PlayButton" type="Button" parent="ScreenMargin/MenuPanel/Content" unique_id=2088711020]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("style_play_normal")
+theme_override_styles/pressed = SubResource("style_play_pressed")
+theme_override_styles/hover = SubResource("style_play_hover")
+text = "Play"

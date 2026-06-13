@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cnn2t8gpfpfaw"]
+
+[ext_resource type="PackedScene" uid="uid://dt6ijn7jpdyai" path="res://assets/models/cars/350z/source/Green Car No Wheels.glb" id="1_350z"]
+[ext_resource type="Script" uid="uid://ctiuoewq8jjbw" path="res://scripts/raycast_car.gd" id="2_car"]
+[ext_resource type="Script" uid="uid://38odqncgbfh0" path="res://scripts/raycast_wheel.gd" id="3_wheel"]
+[ext_resource type="PackedScene" uid="uid://xcbgda2l31t7" path="res://assets/models/rims/euro.tscn" id="4_0paxb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(1.7, 0.62, 2.7)
+
+[node name="350z" type="RigidBody3D" unique_id=1179195491]
+mass = 1320.0
+continuous_cd = true
+linear_damp = 0.08
+angular_damp = 0.7
+script = ExtResource("2_car")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1960327552]
+transform = Transform3D(1.0783316, 0, 0, 0, 2.1572137, 0, 0, 0, 1.5682929, 0, 0.6364081, 0)
+shape = SubResource("BoxShape3D_body")
+
+[node name="Green Car No Wheels" parent="." unique_id=474357159 instance=ExtResource("1_350z")]
+transform = Transform3D(-1.161043, 0, -9.834511e-08, 0, 1.1079187, 0, 1.01501605e-07, 0, -1.1249369, -0.0009521339, -0.032107577, 0.024522819)
+
+[node name="WheelFL" type="RayCast3D" parent="." unique_id=178088716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.38, -1.25)
+script = ExtResource("3_wheel")
+
+[node name="Visual" type="Node3D" parent="WheelFL" unique_id=1845482439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19582012, -0.09006488)
+
+[node name="Euro" parent="WheelFL/Visual" unique_id=737076832 instance=ExtResource("4_0paxb")]
+transform = Transform3D(-5.4854865e-10, -0.01, -5.469457e-10, 4.7955647e-17, 4.3711387e-10, -0.012512659, 0.0125493305, -4.3711387e-10, 2.3907755e-17, 0.253, 0, 0)
+
+[node name="WheelFR" type="RayCast3D" parent="." unique_id=1901656118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.38, -1.25)
+script = ExtResource("3_wheel")
+
+[node name="Visual" type="Node3D" parent="WheelFR" unique_id=42971966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21838197, -0.07957184)
+
+[node name="Euro" parent="WheelFR/Visual" unique_id=1126133311 instance=ExtResource("4_0paxb")]
+transform = Transform3D(1.6456458e-09, 0.01, 5.469457e-10, 4.7955647e-17, 4.3711387e-10, -0.012512659, -0.0125493305, 1.3113416e-09, 2.3907755e-17, -0.22767937, 0, 0)
+
+[node name="WheelBL" type="RayCast3D" parent="." unique_id=1896079538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.38, 1.25)
+script = ExtResource("3_wheel")
+
+[node name="Visual" type="Node3D" parent="WheelBL" unique_id=1620758189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.20952454, 0.072430134)
+
+[node name="Euro" parent="WheelBL/Visual" unique_id=371626320 instance=ExtResource("4_0paxb")]
+transform = Transform3D(-5.4854865e-10, -0.01, -5.469457e-10, 4.7955647e-17, 4.3711387e-10, -0.012512659, 0.0125493305, -4.3711387e-10, 2.3907755e-17, 0.238, 0, 0)
+
+[node name="WheelBR" type="RayCast3D" parent="." unique_id=1689666768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.38, 1.25)
+script = ExtResource("3_wheel")
+
+[node name="Visual" type="Node3D" parent="WheelBR" unique_id=1587640867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18154256, 0.070994854)
+
+[node name="Euro" parent="WheelBR/Visual" unique_id=616327884 instance=ExtResource("4_0paxb")]
+transform = Transform3D(1.6456458e-09, 0.01, 5.469457e-10, 4.7955647e-17, 4.3711387e-10, -0.012512659, -0.0125493305, 1.3113416e-09, 2.3907755e-17, -0.246, 0, 0)
+
+[node name="EngineSound" type="AudioStreamPlayer3D" parent="." unique_id=78833441]

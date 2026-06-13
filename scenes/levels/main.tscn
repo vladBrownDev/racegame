@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://b580hlvridhjr"]
+
+[ext_resource type="PackedScene" path="res://scenes/cars/350z.tscn" id="1_350z"]
+[ext_resource type="Script" uid="uid://cjgkq6e5a7rbg" path="res://scripts/camera/chase_camera.gd" id="2_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ui/race_hud.tscn" id="3_hud"]
+
+[sub_resource type="Environment" id="env_day"]
+background_mode = 1
+background_color = Color(0.55, 0.72, 0.92, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.52, 0.62, 0.72, 1)
+ambient_light_energy = 0.65
+tonemap_mode = 3
+
+[sub_resource type="BoxShape3D" id="shape_ground"]
+size = Vector3(90, 0.2, 90)
+
+[sub_resource type="BoxShape3D" id="shape_road_long"]
+size = Vector3(14, 0.18, 74)
+
+[sub_resource type="BoxMesh" id="mesh_road_long"]
+size = Vector3(14, 0.18, 74)
+
+[sub_resource type="StandardMaterial3D" id="mat_road"]
+albedo_color = Color(0.07, 0.075, 0.08, 1)
+roughness = 0.82
+
+[sub_resource type="BoxShape3D" id="shape_road_cross"]
+size = Vector3(54, 0.18, 14)
+
+[sub_resource type="BoxShape3D" id="shape_guard_long"]
+size = Vector3(0.45, 1, 74)
+
+[sub_resource type="BoxMesh" id="mesh_guard_long"]
+size = Vector3(0.45, 1, 74)
+
+[sub_resource type="StandardMaterial3D" id="mat_guard"]
+albedo_color = Color(0.88, 0.88, 0.78, 1)
+roughness = 0.5
+
+[sub_resource type="BoxShape3D" id="shape_guard_cross"]
+size = Vector3(54, 1, 0.45)
+
+[sub_resource type="BoxMesh" id="mesh_guard_cross"]
+size = Vector3(54, 1, 0.45)
+
+[sub_resource type="BoxMesh" id="mesh_marker"]
+size = Vector3(12, 0.08, 1.1)
+
+[sub_resource type="StandardMaterial3D" id="mat_start"]
+
+[sub_resource type="StandardMaterial3D" id="mat_checkpoint"]
+albedo_color = Color(0, 0.72, 0.95, 1)
+emission_enabled = true
+emission = Color(0, 0.45, 0.75, 1)
+emission_energy_multiplier = 0.6
+
+[node name="Main" type="Node3D" unique_id=594866039]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=593108950]
+environment = SubResource("env_day")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=820083268]
+transform = Transform3D(0.86273, -0.34549, 0.36964, 0, 0.73063, 0.68277, -0.50566, -0.58911, 0.63022, 0, 18, 0)
+light_energy = 2.0
+shadow_enabled = true
+
+[node name="Track" type="Node3D" parent="." unique_id=1189612884]
+
+[node name="Ground" type="StaticBody3D" parent="Track" unique_id=482489777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/Ground" unique_id=433933544]
+shape = SubResource("shape_ground")
+
+[node name="MainStraight" type="StaticBody3D" parent="Track" unique_id=982724336]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/MainStraight" unique_id=344302977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 64.674255, 0, 0, 0)
+shape = SubResource("shape_road_long")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/MainStraight" unique_id=1991499888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, -219.09608, 0, 0, 0)
+mesh = SubResource("mesh_road_long")
+surface_material_override/0 = SubResource("mat_road")
+
+[node name="CrossRoad" type="StaticBody3D" parent="Track" unique_id=1691962606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/CrossRoad" unique_id=2008199807]
+shape = SubResource("shape_road_cross")
+
+[node name="LeftRail" type="StaticBody3D" parent="Track" unique_id=212335713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0.52, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/LeftRail" unique_id=589143685]
+shape = SubResource("shape_guard_long")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/LeftRail" unique_id=750720233]
+mesh = SubResource("mesh_guard_long")
+surface_material_override/0 = SubResource("mat_guard")
+
+[node name="RightRail" type="StaticBody3D" parent="Track" unique_id=787842093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 0.52, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/RightRail" unique_id=484385154]
+shape = SubResource("shape_guard_long")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/RightRail" unique_id=1167884196]
+mesh = SubResource("mesh_guard_long")
+surface_material_override/0 = SubResource("mat_guard")
+
+[node name="NorthRail" type="StaticBody3D" parent="Track" unique_id=1886552841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, -37.2)
+
+[node name="SouthRail" type="StaticBody3D" parent="Track" unique_id=432644188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 37.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Track/SouthRail" unique_id=1173489968]
+shape = SubResource("shape_guard_cross")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Track/SouthRail" unique_id=594778177]
+mesh = SubResource("mesh_guard_cross")
+surface_material_override/0 = SubResource("mat_guard")
+
+[node name="StartLine" type="MeshInstance3D" parent="Track" unique_id=1576022648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 24)
+mesh = SubResource("mesh_marker")
+surface_material_override/0 = SubResource("mat_start")
+
+[node name="Checkpoint" type="MeshInstance3D" parent="Track" unique_id=419664363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -24)
+mesh = SubResource("mesh_marker")
+surface_material_override/0 = SubResource("mat_checkpoint")
+
+[node name="Car350Z" parent="." instance=ExtResource("1_350z")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 26)
+
+[node name="ChaseCamera" type="Camera3D" parent="." unique_id=1972021811]
+transform = Transform3D(1, 0, 0, 0, 0.894427, 0.447214, 0, -0.447214, 0.894427, 0, 6, 35)
+script = ExtResource("2_camera")
+target_path = NodePath("../Car350Z")
+
+[node name="RaceHud" parent="." instance=ExtResource("3_hud")]
+target_path = NodePath("../Car350Z")

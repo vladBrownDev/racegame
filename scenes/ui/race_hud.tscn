@@ -1,0 +1,135 @@
+[gd_scene load_steps=7 format=3 uid="uid://ci13k4ang88mv"]
+
+[ext_resource type="Script" path="res://scripts/ui/race_hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="panel_style"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.02, 0.022, 0.026, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.34, 0.38, 0.86)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="rpm_bar_bg"]
+bg_color = Color(0.13, 0.14, 0.15, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="rpm_bar_fill"]
+bg_color = Color(0.9, 0.12, 0.08, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="LabelSettings" id="label_small"]
+font_size = 16
+font_color = Color(0.82, 0.86, 0.88, 1)
+
+[sub_resource type="LabelSettings" id="label_value"]
+font_size = 42
+font_color = Color(0.96, 0.97, 0.94, 1)
+
+[node name="RaceHud" type="CanvasLayer"]
+layer = 100
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 326.0
+offset_bottom = 192.0
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="Panel" type="PanelContainer" parent="Root/Margin"]
+custom_minimum_size = Vector2(272, 138)
+layout_mode = 2
+theme_override_styles/panel = SubResource("panel_style")
+
+[node name="Content" type="VBoxContainer" parent="Root/Margin/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopRow" type="HBoxContainer" parent="Root/Margin/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="GearBox" type="VBoxContainer" parent="Root/Margin/Panel/Content/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="GearLabel" type="Label" parent="Root/Margin/Panel/Content/TopRow/GearBox"]
+layout_mode = 2
+label_settings = SubResource("label_small")
+text = "GEAR"
+
+[node name="GearValue" type="Label" parent="Root/Margin/Panel/Content/TopRow/GearBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 34)
+layout_mode = 2
+label_settings = SubResource("label_value")
+text = "1"
+horizontal_alignment = 1
+
+[node name="RpmBox" type="VBoxContainer" parent="Root/Margin/Panel/Content/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RpmLabel" type="Label" parent="Root/Margin/Panel/Content/TopRow/RpmBox"]
+layout_mode = 2
+label_settings = SubResource("label_small")
+text = "ENGINE"
+
+[node name="RpmValue" type="Label" parent="Root/Margin/Panel/Content/TopRow/RpmBox"]
+unique_name_in_owner = true
+layout_mode = 2
+label_settings = SubResource("label_value")
+text = "0900 RPM"
+horizontal_alignment = 2
+
+[node name="RpmBar" type="ProgressBar" parent="Root/Margin/Panel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+show_percentage = false
+theme_override_styles/background = SubResource("rpm_bar_bg")
+theme_override_styles/fill = SubResource("rpm_bar_fill")
+max_value = 8000.0
+value = 900.0
+
+[node name="SpeedRow" type="HBoxContainer" parent="Root/Margin/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SpeedLabel" type="Label" parent="Root/Margin/Panel/Content/SpeedRow"]
+layout_mode = 2
+label_settings = SubResource("label_small")
+text = "SPEED"
+
+[node name="SpeedValue" type="Label" parent="Root/Margin/Panel/Content/SpeedRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+label_settings = SubResource("label_value")
+text = "000 KM/H"
+horizontal_alignment = 2

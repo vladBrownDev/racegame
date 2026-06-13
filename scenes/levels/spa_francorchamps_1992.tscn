@@ -1,0 +1,52 @@
+[gd_scene load_steps=7 format=3 uid="uid://dpfj66l04n3bc"]
+
+[ext_resource type="PackedScene" path="res://assets/models/tracks/spa_1992/source/Spa Francorchamps.glb" id="1_spa"]
+[ext_resource type="Shape3D" path="res://assets/models/tracks/spa_1992/spa_track_collision.tres" id="2_collision"]
+[ext_resource type="PackedScene" path="res://scenes/cars/350z.tscn" id="3_350z"]
+[ext_resource type="Script" uid="uid://cjgkq6e5a7rbg" path="res://scripts/camera/chase_camera.gd" id="4_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ui/race_hud.tscn" id="5_hud"]
+
+[sub_resource type="Environment" id="env_spa"]
+background_mode = 1
+background_color = Color(0.58, 0.68, 0.76, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.54, 0.56, 1)
+ambient_light_energy = 0.7
+tonemap_mode = 3
+fog_enabled = true
+fog_light_color = Color(0.58, 0.62, 0.64, 1)
+fog_light_energy = 0.35
+fog_density = 0.0035
+
+[node name="SpaFrancorchamps1992" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env_spa")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.833851, -0.290712, 0.469292, 0, 0.850014, 0.52676, -0.55199, -0.439276, 0.708781, 0, 24, 0)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 2.1
+shadow_enabled = true
+
+[node name="TrackModel" parent="." instance=ExtResource("1_spa")]
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0, 0, 0)
+
+[node name="TrackCollision" type="StaticBody3D" parent="."]
+transform = Transform3D(0.125, 0, 0, 0, 0, -0.125, 0, 0.125, 0, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackCollision"]
+shape = ExtResource("2_collision")
+
+[node name="Car350Z" parent="." instance=ExtResource("3_350z")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 482.5, 46.875, -587.5)
+
+[node name="ChaseCamera" type="Camera3D" parent="."]
+transform = Transform3D(-1, 0, -8.742278e-08, 3.9091575e-08, 0.894427, -0.447214, 7.819826e-08, -0.447214, -0.894427, 482.5, 62.5, -610)
+script = ExtResource("4_camera")
+target_path = NodePath("../Car350Z")
+offset = Vector3(0, 3, 8)
+look_offset = Vector3(0, 1.1, -1.4)
+
+[node name="RaceHud" parent="." instance=ExtResource("5_hud")]
+target_path = NodePath("../Car350Z")
